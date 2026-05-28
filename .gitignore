@@ -1,0 +1,11 @@
+# Rust build artifacts
+/target
+
+# editor / OS cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# external ROMs you drop in to play
+*.ch8

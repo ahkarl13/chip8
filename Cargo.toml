@@ -1,0 +1,34 @@
+[package]
+name = "chip8"
+version = "0.1.0"
+edition = "2021"
+description = "A CHIP-8 emulator with a clean, testable core, a windowed player, and a headless GIF renderer"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "chip8"
+path = "src/lib.rs"
+
+# Headless renderer — builds with no system dependencies (pure-Rust image crate).
+[[bin]]
+name = "chip8-render"
+path = "src/bin/render.rs"
+
+# Windowed player — needs a display backend, so it's behind the `gui` feature.
+[[bin]]
+name = "chip8"
+path = "src/bin/play.rs"
+required-features = ["gui"]
+
+[features]
+default = []
+gui = ["dep:minifb"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+minifb = { version = "0.27", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
